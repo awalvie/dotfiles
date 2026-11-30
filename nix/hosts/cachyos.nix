@@ -82,6 +82,11 @@ in
       "md.obsidian.Obsidian"
       "com.slack.Slack"
       "com.valvesoftware.Steam"
+      # gamescope for Steam games that need it (launch option
+      # `gamescope ... -- %command%`). It did not keep Dota's cursor on one
+      # monitor; game mode (Mod+Shift+G) does that.
+      # The branch must match Steam's runtime (`flatpak info com.valvesoftware.Steam`).
+      "org.freedesktop.Platform.VulkanLayer.gamescope//26.08"
     ];
   in lib.hm.dag.entryAfter [ "setupCachyos" ] ''
     export PATH=/usr/bin:/bin:$PATH

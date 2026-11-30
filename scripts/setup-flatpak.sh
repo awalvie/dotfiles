@@ -5,7 +5,7 @@
 # driver. No sudo. Idempotent: only installs what is missing. Does nothing
 # when flatpak itself is not installed yet (setup-cachyos.sh installs it).
 #
-# Usage: setup-flatpak.sh <app-id>...
+# Usage: setup-flatpak.sh <app-id>...   (an id may carry a branch: <id>//<branch>)
 set -euo pipefail
 
 if ! command -v flatpak >/dev/null; then

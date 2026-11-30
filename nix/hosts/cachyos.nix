@@ -58,6 +58,8 @@ in
   home.packages = with pkgs; [ wiremix bluetui networkmanager_dmenu fuzzel ];
   xdg.configFile."fuzzel".source = link "fuzzel";
   xdg.configFile."networkmanager-dmenu".source = link "networkmanager-dmenu";
+  # WirePlumber 0.5 syntax; pop has an older WirePlumber, so cachyos only.
+  xdg.configFile."wireplumber".source = link "wireplumber";
 
   # keyd, Alacritty, Docker and Tailscale come from pacman (no nix keyd, no
   # nix Alacritty, no nixGL); see scripts/setup-cachyos.sh.

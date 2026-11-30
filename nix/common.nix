@@ -150,22 +150,12 @@ in
     enable               = true;
     enableZshIntegration = true;
     shellWrapperName     = "y";
-    # Official Rosé Pine flavours; yazi picks Moon or Dawn from the terminal's
-    # background when it starts, so it follows the theme switch by itself.
-    flavors = let
-      rosePine = pkgs.fetchFromGitHub {
-        owner = "rose-pine";
-        repo  = "yazi";
-        rev   = "c89d745573d4fcfe0550fe6646f9f9ab1c0e51db";
-        hash  = "sha256-9e3dXViWl1rK9BPrGAFfs9ZL/tsG6Njz6ksuU6AIrFY=";
-      };
-    in {
-      rose-pine-moon = "${rosePine}/flavors/rose-pine-moon.yazi";
-      rose-pine-dawn = "${rosePine}/flavors/rose-pine-dawn.yazi";
-    };
+    # One flavour, `current`, whose colours come from the current theme
+    # variant (config/themes/<theme>/<variant>/yazi.toml, linked below), so
+    # yazi follows `theme set` and `theme toggle`. It reads them at start.
     theme.flavor = {
-      dark  = "rose-pine-moon";
-      light = "rose-pine-dawn";
+      dark  = "current";
+      light = "current";
     };
   };
 
@@ -386,6 +376,7 @@ in
     "alacritty" = { source = ../config/alacritty; recursive = true; };
     "lazygit"   = { source = ../config/lazygit;   recursive = true; };
     "btop/themes/current.theme".source = config.lib.file.mkOutOfStoreSymlink (themeFile "btop.theme");
+    "yazi/flavors/current.yazi/flavor.toml".source = config.lib.file.mkOutOfStoreSymlink (themeFile "yazi.toml");
     "sofka/conf.d/10-theme.toml".source = config.lib.file.mkOutOfStoreSymlink (themeFile "sofka.toml");
     # theme variants; the `current` link in ~/.local/state/theme points into
     # this folder, so it must resolve to the checkout, not the store.

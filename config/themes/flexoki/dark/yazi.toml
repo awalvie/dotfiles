@@ -1,0 +1,255 @@
+# yazi colours for this theme variant, from its alacritty.toml; the layout
+# follows the official Rose Pine flavour (github.com/rose-pine/yazi).
+# vim:fileencoding=utf-8:foldmethod=marker
+
+# : App {{{
+
+[app]
+overall = { bg = "#100f0f" }
+
+# : }}}
+
+
+# : Manager {{{
+
+[mgr]
+cwd = { fg = "#4385be" }
+
+# Find
+find_keyword  = { fg = "#d0a215", bold = true, italic = true, underline = true }
+find_position = { fg = "#ce5d97", bg = "reset", bold = true, italic = true }
+
+# Symlink
+symlink_target = { italic = true }
+
+# Marker
+marker_copied   = { fg = "#879a39", bg = "#879a39" }
+marker_cut      = { fg = "#d14d41", bg = "#d14d41" }
+marker_marked   = { fg = "#3aa99f", bg = "#3aa99f" }
+marker_selected = { fg = "#d0a215", bg = "#d0a215" }
+
+# Count
+count_copied   = { fg = "#cecdc3", bg = "#879a39" }
+count_cut      = { fg = "#cecdc3", bg = "#d14d41" }
+count_selected = { fg = "#100f0f", bg = "#d0a215" }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#343331" }
+
+# Highlighting
+syntect_theme = ""
+
+# : }}}
+
+
+# : Tabs {{{
+
+[tabs]
+active   = { fg = "#cecdc3", bg = "#879a39", bold = true }
+inactive = { fg = "#879a39", bg = "#cecdc3" }
+
+# Separator
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+# : }}}
+
+
+# : Mode {{{
+
+[mode]
+normal_main = { fg = "#100f0f", bg = "#4385be", bold = true }
+normal_alt  = { fg = "#100f0f", bg = "#cecdc3", bold = true }
+
+# Select mode
+select_main = { fg = "#100f0f", bg = "#d14d41", bold = true }
+select_alt  = { fg = "#100f0f", bg = "#cecdc3", bold = true }
+
+# Unset mode
+unset_main = { fg = "#100f0f", bg = "#d14d41", bold = true }
+unset_alt  = { fg = "#100f0f", bg = "#cecdc3", bold = true }
+
+# : }}}
+
+
+# : Indicator of hovered file {{{
+
+[indicator]
+parent  = { reversed = true }
+current = { reversed = true }
+preview = { underline = true }
+padding = { open = "", close = "" }
+
+# : }}}
+
+
+# : Status bar {{{
+
+[status]
+overall   = { bg = "#100f0f" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Permissions
+perm_sep   = { fg = "#575653" }
+perm_type  = { fg = "#ce5d97" }
+perm_read  = { fg = "#d0a215" }
+perm_write = { fg = "#d14d41" }
+perm_exec  = { fg = "#4385be" }
+
+# Progress
+progress_label  = { fg = "#cecdc3", bold = true }
+progress_normal = { fg = "#879a39", bg = "#282726" }
+progress_error  = { fg = "#d14d41", bg = "#282726" }
+
+# : }}}
+
+
+# : Which {{{
+
+[which]
+cols            = 3
+mask            = { bg = "#282726" }
+cand            = { fg = "#4385be" }
+rest            = { fg = "#575653" }
+desc            = { fg = "#d0a215" }
+separator       = "  "
+separator_style = { fg = "#575653" }
+
+# : }}}
+
+
+# : Confirmation {{{
+
+[confirm]
+border     = { fg = "#343331" }
+title      = { fg = "#d14d41", bold = true }
+body       = { fg = "#cecdc3" }
+list       = { fg = "#cecdc3" }
+btn_yes    = { fg = "#100f0f", bg = "#879a39", bold = true }
+btn_no     = { fg = "#100f0f", bg = "#cecdc3", bold = true }
+btn_labels = [ "  [y]es  ", "  (n)o  " ]
+
+# : }}}
+
+
+# : Spotter {{{
+
+[spot]
+border = { fg = "#343331" }
+title  = { fg = "#4385be", bold = true }
+
+# Table
+tbl_col  = { fg = "#4385be" }
+tbl_cell = { fg = "#100f0f", bg = "#d0a215", bold = true }
+
+# : }}}
+
+
+# : Notification {{{
+
+[notify]
+title_info  = { fg = "#879a39" }
+title_warn  = { fg = "#d0a215" }
+title_error = { fg = "#d14d41" }
+
+# Icons
+icon_info  = ""
+icon_warn  = ""
+icon_error = ""
+
+# : }}}
+
+
+# : Picker {{{
+
+[pick]
+border   = { fg = "#879a39" }
+active   = { fg = "#ce5d97", bold = true }
+inactive = { fg = "#878580" }
+
+# : }}}
+
+
+# : Input {{{
+
+[input]
+border   = { fg = "#879a39" }
+title    = { bold = true }
+value    = { fg = "#cecdc3" }
+selected = { reversed = true }
+
+# : }}}
+
+
+# : Completion {{{
+
+[cmp]
+border   = { fg = "#879a39" }
+active   = { bg = "#cecdc3", fg = "#100f0f", bold = true }
+inactive = { fg = "#878580" }
+
+# Icons
+icon_file    = ""
+icon_folder  = ""
+icon_command = ""
+
+# : }}}
+
+
+# : Task manager {{{
+
+[tasks]
+border  = { fg = "#879a39" }
+title   = { bold = true }
+hovered = { fg = "#ce5d97", bold = true, reversed = true }
+
+# : }}}
+
+
+# : Help menu {{{
+
+[help]
+on      = { fg = "#4385be" }
+run     = { fg = "#ce5d97" }
+desc    = { fg = "#d0a215" }
+hovered = { reversed = true, bold = true }
+footer  = { fg = "#100f0f", bg = "#cecdc3" }
+
+# : }}}
+
+
+# : File-specific styles {{{
+
+[filetype]
+rules = [
+  # Images
+  { mime = "image/*", fg = "#ce5d97" },
+
+  # Media
+  { mime = "{audio,video}/*", fg = "#d0a215" },
+
+  # Archives
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#d14d41" },
+
+  # Documents
+  { mime = "application/{pdf,doc,rtf}", fg = "#3aa99f" },
+
+  # Empty files
+  # { mime = "inode/empty", fg = "#d14d41" },
+
+  # Special files
+  { url = "*", is = "orphan", fg = "#100f0f", bg = "#d14d41" },
+  { url = "*", is = "exec", fg = "#4385be" },
+
+  # Dummy files
+  { url = "*", is = "dummy", fg = "#100f0f", bg = "#d14d41" },
+  { url = "*/", is = "dummy", fg = "#100f0f", bg = "#d14d41" },
+
+  # Fallback
+  { url = "*", fg = "#cecdc3" },
+  { url = "*/", fg = "#879a39" }
+]
+
+# : }}}

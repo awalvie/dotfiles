@@ -34,6 +34,9 @@ binds {
     // Please choose your own file manager.
     Mod+E                               hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
 
+    // Game mode: a gap between the monitors keeps the cursor on the game's one
+    Mod+Shift+G                         hotkey-overlay-title="Game mode (cursor stays on its monitor)" { spawn-sh "~/bin/game-mode"; }
+
     // ─── Media Controls ───
     XF86AudioRaiseVolume                allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
     XF86AudioLowerVolume                allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }

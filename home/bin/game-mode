@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Game mode: move the Dell far away from the Samsung, so a gap separates
+# them. niri does not move the cursor across a gap, so a game on the Samsung
+# keeps it (Dota's edge panning on the left side stops slipping onto the Dell).
+# Run again to put the Dell back. Switch monitors with the keyboard meanwhile.
+# Bound to Mod+Shift+G in niri. config/niri/cfg/display.kdl holds the normal
+# position; a config reload also restores it.
+set -euo pipefail
+
+dell=$(niri msg -j outputs | jq -r 'to_entries[] | select(.value.model == "DELL P2725DE") | .key')
+[ -n "$dell" ] || exit 0
+x=$(niri msg -j outputs | jq -r --arg o "$dell" '.[$o].logical.x')
+
+if [ "$x" -lt 0 ]; then
+    niri msg output "$dell" position set -- 0 0
+    notify-send -t 2000 "Game mode off" "The cursor can cross to the Dell again"
+else
+    niri msg output "$dell" position set -- -10000 0
+    notify-send -t 2000 "Game mode on" "The cursor stays on its monitor"
+fi

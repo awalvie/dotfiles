@@ -69,6 +69,7 @@ is in `scripts/`. It does nothing when nothing changed.
 |---|---|---|
 | `setup-zsh.sh` | Linux | Sets the nix zsh as the login shell. |
 | `setup-firefox.sh` | Linux | Installs the Firefox policy: extensions, no telemetry. |
+| `setup-firefox-keys.sh` | Linux | Adds our Firefox shortcuts (Alt+X/Alt+Z split view) to the default profile. |
 | `setup-cachyos.sh` | cachyos | Installs pacman packages, services, wallpapers and the tuigreet login screen. |
 | `setup-flatpak.sh` | cachyos | Installs the Flatpak apps. |
 | `setup-termusic.sh` | cachyos | Makes termusic resume each track, use the terminal background and show no emoji. |

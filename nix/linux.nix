@@ -47,4 +47,11 @@
     export PATH=/usr/bin:/bin:$PATH
     ${../scripts/setup-firefox.sh} ${../system/firefox/policies.json}
   '';
+
+  # Firefox shortcuts (about:keyboard): Alt+X / Alt+Z add and separate a split
+  # view. Merged into the profile, since Firefox rewrites the file.
+  home.activation.setupFirefoxKeys = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    export PATH=${pkgs.jq}/bin:/usr/bin:/bin:$PATH
+    ${../scripts/setup-firefox-keys.sh} ${../config/mozilla/firefox/customKeys.json}
+  '';
 }

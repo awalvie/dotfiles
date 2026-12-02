@@ -28,6 +28,14 @@
         default-window-height { fixed 600; }
     }
 
+    // termusic (Mod+Shift+M): a floating player in the middle of the screen.
+    window-rule {
+        match app-id="termusic"
+        open-floating true
+        default-column-width { fixed 1400; }
+        default-window-height { fixed 800; }
+    }
+
     // if you use steam you will probably like these
     window-rule {
         match app-id="steam"

@@ -53,13 +53,40 @@ in
     Install.WantedBy = [ "graphical-session.target" ];
   };
 
-  # Keyboard-first audio, Bluetooth and network tools on Mod+Shift+A/B/N
+  # Keyboard-first audio, Bluetooth, network and music tools on
+  # Mod+Shift+A/B/N/M
   # (config/niri/cfg/keybinds.kdl).
-  home.packages = with pkgs; [ wiremix bluetui networkmanager_dmenu fuzzel ];
+  home.packages = with pkgs; [
+    wiremix bluetui networkmanager_dmenu fuzzel
+    (symlinkJoin {
+      name = "termusic";
+      paths = [ termusic ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        for b in termusic termusic-server; do
+          wrapProgram $out/bin/$b --set ALSA_PLUGIN_DIR ${pipewire}/lib/alsa-lib
+        done
+      '';
+    })
+  ];
   xdg.configFile."fuzzel".source = link "fuzzel";
   xdg.configFile."networkmanager-dmenu".source = link "networkmanager-dmenu";
   # WirePlumber 0.5 syntax; pop has an older WirePlumber, so cachyos only.
   xdg.configFile."wireplumber".source = link "wireplumber";
+
+  # termusic: a keyboard music and talk player, in a floating window (app id
+  # termusic, config/niri/cfg/rules.kdl). In yazi, M opens it on the folder
+  # yazi is in; Mod+Shift+M opens it on its own library folder. Its ALSA
+  # library looks for the PipeWire plugin in its own store path, where there
+  # is none, so point it at nix's PipeWire build. termusic rewrites its own
+  # server.toml, so a setup script sets only resume (scripts/setup-termusic.sh).
+  programs.yazi.keymap.mgr.prepend_keymap = [
+    { on = "M"; run = ''shell --orphan -- alacritty --class termusic -e termusic "$PWD"''; desc = "Music: termusic on this folder"; }
+  ];
+  home.activation.setupTermusic = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    export PATH=/usr/bin:/bin:$PATH
+    ${../../scripts/setup-termusic.sh}
+  '';
 
   # keyd, Alacritty, Docker and Tailscale come from pacman (no nix keyd, no
   # nix Alacritty, no nixGL); see scripts/setup-cachyos.sh.

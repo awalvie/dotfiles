@@ -71,6 +71,7 @@ is in `scripts/`. It does nothing when nothing changed.
 | `setup-firefox.sh` | Linux | Installs the Firefox policy: extensions, no telemetry. |
 | `setup-cachyos.sh` | cachyos | Installs pacman packages, services, wallpapers and the tuigreet login screen. |
 | `setup-flatpak.sh` | cachyos | Installs the Flatpak apps. |
+| `setup-termusic.sh` | cachyos | Makes termusic resume each track, use the terminal background and show no emoji. |
 | `setup-keyd.sh` | pop | Installs keyd and its systemd unit. |
 | `setup-docker.sh`, `setup-tailscale.sh` | pop | Install Docker and Tailscale from apt. |
 | `setup-alacritty.sh` | pop | Installs an Alacritty desktop entry. |

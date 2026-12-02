@@ -27,6 +27,7 @@ binds {
     Mod+Shift+C                         hotkey-overlay-title="Screen recording menu (again to stop)" { spawn-sh "~/bin/screen-record"; }
     Mod+Shift+B                         hotkey-overlay-title="Bluetooth: bluetui" { spawn "alacritty" "--class" "bluetui" "-e" "bluetui"; }
     Mod+Shift+N                         hotkey-overlay-title="Network Menu: networkmanager_dmenu" { spawn "networkmanager_dmenu"; }
+    Mod+Shift+M                         hotkey-overlay-title="Music: termusic" { spawn "alacritty" "--class" "termusic" "-e" "termusic"; }
 
     // Please set the text editor of your choice.
     // Mod+Shift+E                               hotkey-overlay-title="Open Text Editor: Zed" { spawn "zed"; }

@@ -30,3 +30,10 @@
     hotkey-overlay {
        skip-at-startup
     }
+
+    // No overview when the cursor hits the top-left corner (Mod+O opens it).
+    gestures {
+        hot-corners {
+            off
+        }
+    }

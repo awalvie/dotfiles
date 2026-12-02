@@ -24,9 +24,13 @@
       url = "github:nklmilojevic/sofka";
       inputs.home-manager.follows = "home-manager";
     };
+
+    # slurmtui: Slurm TUI, not in nixpkgs. Keeps its own nixpkgs so we build
+    # the same binary its CI tests.
+    slurmtui.url = "github:awalvie/slurmtui";
   };
 
-  outputs = { nixpkgs, home-manager, nixgl, sofka, ... }:
+  outputs = { nixpkgs, home-manager, nixgl, sofka, slurmtui, ... }:
     let
       user = builtins.getEnv "USER";
 
@@ -39,7 +43,7 @@
             config.allowUnfreePredicate = p:
               nixpkgs.lib.hasPrefix "nvidia" (nixpkgs.lib.getName p);
           };
-          extraSpecialArgs = { inherit user; } // extraArgs;
+          extraSpecialArgs = { inherit user slurmtui; } // extraArgs;
           modules = [ sofka.homeManagerModules.default ] ++ modules;
         };
     in

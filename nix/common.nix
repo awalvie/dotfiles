@@ -1,4 +1,4 @@
-{ config, pkgs, lib, user, ... }:
+{ config, pkgs, lib, user, slurmtui, ... }:
 
 let
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
@@ -65,6 +65,8 @@ in
     delta
     direnv
     nerd-fonts.iosevka-term
+    # from the slurmtui flake input (see flake.nix)
+    slurmtui.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.home-manager.enable = true;

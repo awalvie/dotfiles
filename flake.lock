@@ -77,6 +77,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1793876309,
+        "narHash": "sha256-Wojg9lIH/hDH91iDVH2/EPw8oDSpxjxhXONbU1yf4Zg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1790450978,
         "narHash": "sha256-/eLCD/X9kaWJqPR47+fDozEC87Hjmm3i8gJbYmDAD7g=",
         "owner": "NixOS",
@@ -96,7 +112,26 @@
         "home-manager": "home-manager",
         "nixgl": "nixgl",
         "nixpkgs": "nixpkgs",
+        "slurmtui": "slurmtui",
         "sofka": "sofka"
+      }
+    },
+    "slurmtui": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1796143621,
+        "narHash": "sha256-YJQRopMuxa2Dzg9+XFgfbK7VBUCruJF0MYp+MJluKJo=",
+        "owner": "awalvie",
+        "repo": "slurmtui",
+        "rev": "0bcf44d8715e72c5607dfee2aa45b1aae3a9d1b9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "awalvie",
+        "repo": "slurmtui",
+        "type": "github"
       }
     },
     "sofka": {
@@ -104,7 +139,7 @@
         "home-manager": [
           "home-manager"
         ],
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
         "lastModified": 1790587680,

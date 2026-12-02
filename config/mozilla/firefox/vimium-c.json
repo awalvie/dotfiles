@@ -1,0 +1,7 @@
+{
+  "name": "Vimium C",
+  "environment": { "extension": "2.13.3", "platform": "linux" },
+  "keyMappings": [
+    "map W moveTabToNewWindow"
+  ]
+}

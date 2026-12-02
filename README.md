@@ -80,6 +80,12 @@ is in `scripts/`. It does nothing when nothing changed.
 To remove a Flatpak app, remove it from the list. Then run
 `flatpak uninstall --user <id>`.
 
+Vimium C keeps its settings in the Firefox profile, where no script can write
+them. Its settings are in `config/mozilla/firefox/vimium-c.json`. To apply
+them, open the Vimium C options and use **Import settings**. The import resets
+each setting that is not in the file. After a change in the options, use
+**Export settings** and replace the file.
+
 ## Themes
 
 Each theme is a folder in `config/themes/`. It has one variant for dark mode

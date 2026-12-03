@@ -249,6 +249,9 @@ in
       # Personal Claude account; plain `claude` stays on ~/.claude (work).
       claude-personal = "CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude";
 
+      # -u: always UTF-8. An ssh login can lack a UTF-8 locale, and tmux then
+      # shows non-ASCII text (Nerd Font glyphs, the prompt) as `_`.
+      tmux = "tmux -u";
       tn = "tmux new -s";
       tl = "tmux ls";
       ta = "tmux attach";

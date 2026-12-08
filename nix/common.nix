@@ -425,6 +425,11 @@ in
     $DRY_RUN_CMD ${../scripts/hms-state.sh} record
   '';
 
+  # Pre-commit tests (.githooks).
+  home.activation.setupGitHooks = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    $DRY_RUN_CMD ${pkgs.git}/bin/git -C ${dotfiles} config core.hooksPath .githooks
+  '';
+
   # Default theme link (Rosé Pine, desktop mode), only when it is missing.
   home.activation.setupTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     export PATH=${pkgs.coreutils}/bin:${pkgs.gnused}/bin:$PATH

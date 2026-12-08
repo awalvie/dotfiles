@@ -32,7 +32,9 @@ work PC, niri + Noctalia) and `#darwin` (Intel Mac). Host modules are in
   `HEAD`, so commit first.
 - **Docs** use Simple Technical English and Orwell's rules: short words, short
   sentences, active voice, no word that does no work.
-  The README is terse notes and commands, not prose.
+  The README is terse notes and commands, not prose. Code comments are one
+  line: why, not what. ADRs and commit messages stay short too.
+- **Research notes** go to the scratchpad. Add them to the repo only when asked.
 - **ADRs** in `docs/adr/` are records. Do not edit an accepted ADR; write a new
   one that supersedes it.
 

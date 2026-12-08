@@ -1,0 +1,38 @@
+# Apps on the tailnet (ADR 0004). Deploy: docker compose up -d --build --wait <app>
+x-app: &app
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+    interval: 30s
+    start_period: 20s
+    start_interval: 1s
+
+services:
+  catalog:
+    image: busybox:1.37
+    restart: unless-stopped
+    command: ["httpd", "-f", "-p", "8080", "-h", "/www"]
+    volumes:
+      - ./catalog:/www:ro
+    ports:
+      - "${TS_IP}:80:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      start_interval: 1s
+      start_period: 10s
+
+  # "Beste kjøp" needs Claude Code, so it fails here.
+  loppis:
+    <<: *app
+    build:
+      context: ${HOME}/code/lamp/loppis
+      dockerfile: ${APPS_DIR:-${HOME}/.config/apps}/Dockerfile
+    command: ["/app/bin/loppis", "-addr", "0.0.0.0:8080", "-db", "/data/loppis.db",
+              "-web", "/app/share/loppis/web"]
+    volumes:
+      - loppis-data:/data
+    ports:
+      - "${TS_IP}:8746:8080"
+
+volumes:
+  loppis-data:

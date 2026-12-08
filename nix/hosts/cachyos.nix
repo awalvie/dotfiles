@@ -15,6 +15,14 @@ in
   targets.genericLinux.enable = true;
   targets.genericLinux.gpu.enable = false;
 
+  # Apps in Docker on the tailnet (ADR 0004).
+  xdg.configFile."apps".source = link "apps";
+  home.sessionVariables.COMPOSE_FILE = "${config.xdg.configHome}/apps/compose.yaml";
+  home.activation.setupApps = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    export PATH=/usr/sbin:/sbin:/usr/bin:/bin:$PATH
+    ${../../scripts/setup-apps.sh}
+  '';
+
   xdg.configFile."niri".source = link "niri";
   xdg.configFile."noctalia".source = link "noctalia";
 

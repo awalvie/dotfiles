@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- The catalog (compose.yaml): one link per app. Add a row with each app. -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps</title>
+<style>
+  :root { color-scheme: light dark; font: 17px/1.4 system-ui, sans-serif; }
+  body { max-width: 32rem; margin: 0 auto; padding: 2rem 1rem; }
+  h1 { font-size: 1rem; font-weight: 600; opacity: .6; margin: 0 0 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { display: grid; grid-template-columns: 1fr auto; padding: .9rem 1rem;
+      margin-bottom: .5rem; border-radius: .6rem; color: inherit;
+      text-decoration: none; background: color-mix(in srgb, currentColor 7%, transparent); }
+  a:hover, a:focus-visible { background: color-mix(in srgb, currentColor 13%, transparent); }
+  span { grid-row: 2; opacity: .65; font-size: .9rem; }
+  i { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal;
+      opacity: .45; font-variant-numeric: tabular-nums; }
+</style></head><body>
+<h1>Apps</h1>
+<ul>
+  <li><a data-port="8743"><b>mimir</b><span>Idea inbox</span><i>:8743</i></a></li>
+  <li><a data-port="8746"><b>loppis</b><span>Second-hand finds from finn.no</span><i>:8746</i></a></li>
+</ul>
+<script>
+  document.querySelector('h1').textContent = 'Apps on ' + location.hostname;
+  for (const a of document.querySelectorAll('a[data-port]'))
+    a.href = 'http://' + location.hostname + ':' + a.dataset.port + '/';
+</script>
+</body></html>

@@ -24,6 +24,18 @@ _Avoid_: skin, colourscheme
 One palette of a theme, such as Moon or Dawn: a subfolder with one file per program.
 _Avoid_: flavour, scheme
 
+**App**:
+A side project that runs on cachyos and is used over the tailnet.
+_Avoid_: service, project, site
+
+**Catalog**:
+The page at the host's address that links to every app.
+_Avoid_: index, dashboard, homepage, list page
+
+**Deploy**:
+Build an app from its working folder and run that build.
+_Avoid_: release, ship, update
+
 **Mode**:
 Dark or light, as set by the desktop. The mode picks which variant of the current theme is applied.
 _Avoid_: appearance, brightness

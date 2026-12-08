@@ -1,0 +1,7 @@
+# Kept out of every app's build context: git data, caches, local data.
+.git
+.cache
+**/node_modules
+**/dist
+data
+result

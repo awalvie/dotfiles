@@ -45,7 +45,7 @@ work PC, niri + Noctalia) and `#darwin` (Intel Mac). Host modules are in
   link.
 - **Activation scripts have a short PATH.** Each setup script call starts with
   `export PATH=/usr/bin:/bin:$PATH` to find `sudo`, `systemctl` and the rest.
-  The docker, tailscale and cachyos blocks also add `/usr/sbin:/sbin` (for
+  The docker, tailscale, cachyos and apps blocks also add `/usr/sbin:/sbin` (for
   `usermod`, `groupadd`).
 - **home-manager changes fast.** We track `home-manager/master`. If you see
   `option 'X' has been renamed to 'Y'`, follow the rename. Done so far:
@@ -69,7 +69,8 @@ nix/which-key.nix               # cachyos: the Mod+/ menu of niri actions
 nix/hosts/pop.nix               # Pop!_OS: nixGL, keyd, docker, tailscale, alacritty entry
 nix/hosts/cachyos.nix           # CachyOS: niri/Noctalia links, services, flatpak apps
 nix/hosts/darwin.nix            # Mac: plain alacritty
-config/                         # → ~/.config (niri, noctalia, nvim, themes, ...)
+config/                         # → ~/.config (niri, noctalia, nvim, themes, apps, ...)
+config/apps/                    # cachyos: Docker Compose apps + the catalog (ADR 0004)
 home/                           # → ~ (.tmux.conf, .ssh/config, bin/)
 home/bin/                       # scripts on PATH (theme, screen-record, audio-output, ...)
 system/                         # → outside ~, with sudo (keyd, greetd, firefox, wallpapers)

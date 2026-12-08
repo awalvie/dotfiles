@@ -48,3 +48,16 @@ from the Vimium C options page.
 ## Tests
 
 `tests/cachyos.sh` tests the last commit, so commit before you run it.
+
+## Apps
+
+cachyos only. Apps run in Docker on the tailnet. Catalog: http://meidua-2.
+
+```bash
+docker compose up -d --build --wait <app>   # deploy, from any folder
+docker compose logs -f <app>
+docker compose down <app>
+```
+
+New app: a flake with `packages.default`, a service in
+`config/apps/compose.yaml`, a row in `config/apps/catalog/index.html`.

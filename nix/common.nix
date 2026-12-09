@@ -26,6 +26,9 @@ in
   home.homeDirectory = if isDarwin then "/Users/${user}" else "/home/${user}";
   home.stateVersion  = "24.05";
 
+  # SSH logins get no LANG; without this the prompt shows raw bytes.
+  home.language.base = "en_US.UTF-8";
+
   # No "unread news items" notice after each switch (`home-manager news` still works).
   news.display = "silent";
 

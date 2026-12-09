@@ -61,6 +61,34 @@ in
     Install.WantedBy = [ "graphical-session.target" ];
   };
 
+  # Mimir daily run on the host: it needs the claude login (ADR 0004).
+  systemd.user.services.mimir-daily = {
+    Unit.Description = "Mimir daily idea run";
+    Service = {
+      Type = "oneshot";
+      Environment = [ "MIMIR_CLAUDE=%h/.local/bin/claude" ];
+      ExecStart = "/nix/var/nix/profiles/default/bin/nix run git+file://%h/code/lamp/mimir?ref=main -- run -db %h/.local/share/mimir/mimir.db";
+      TimeoutStartSec = "2h";
+    };
+  };
+  # Persistent: a missed run starts at next login.
+  systemd.user.timers.mimir-daily = {
+    Unit.Description = "Mimir daily idea run at 06:00";
+    Timer = { OnCalendar = "*-*-* 06:00:00 Europe/Oslo"; Persistent = true; };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
+  # Runs claude -p for loppis "Beste kjøp". IP, not meidua-2: Go can't resolve it.
+  systemd.user.services.loppis-claude-helper = {
+    Unit.Description = "loppis Claude helper";
+    Service = {
+      ExecStart = "/nix/var/nix/profiles/default/bin/nix run path:%h/code/lamp/loppis -- claude-helper -server http://100.77.69.91:8746";
+      Restart = "always";
+      RestartSec = "30s";
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
   # Keyboard-first audio, Bluetooth, network and music tools on
   # Mod+Shift+A/B/N/M
   # (config/niri/cfg/keybinds.kdl).

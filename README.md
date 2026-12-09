@@ -59,5 +59,7 @@ docker compose logs -f <app>
 docker compose down <app>
 ```
 
+Apps that need `claude` use a host service, e.g. `loppis-claude-helper`.
+
 New app: a flake with `packages.default`, a service in
 `config/apps/compose.yaml`, a row in `config/apps/catalog/index.html`.

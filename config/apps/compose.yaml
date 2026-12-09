@@ -21,14 +21,27 @@ services:
       start_interval: 1s
       start_period: 10s
 
-  # "Beste kjøp" needs Claude Code, so it fails here.
+  mimir:
+    <<: *app
+    build:
+      context: ${HOME}/code/lamp/mimir
+      dockerfile: ${APPS_DIR:-${HOME}/.config/apps}/Dockerfile
+    user: "1000:1000"   # the host's daily run writes the same DB
+    command: ["/app/bin/mimir", "serve", "-db", "/data/mimir.db", "-addr", "0.0.0.0:8080"]
+    env_file: ${HOME}/.config/mimir/env
+    volumes:
+      - ${HOME}/.local/share/mimir:/data
+    ports:
+      - "${TS_IP}:8743:8080"
+
+  # "Beste kjøp" needs Claude Code: the host service loppis-claude-helper runs it.
   loppis:
     <<: *app
     build:
       context: ${HOME}/code/lamp/loppis
       dockerfile: ${APPS_DIR:-${HOME}/.config/apps}/Dockerfile
     command: ["/app/bin/loppis", "-addr", "0.0.0.0:8080", "-db", "/data/loppis.db",
-              "-web", "/app/share/loppis/web"]
+              "-web", "/app/share/loppis/web", "-claude-helper"]
     volumes:
       - loppis-data:/data
     ports:

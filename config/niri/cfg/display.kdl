@@ -28,6 +28,13 @@ output "DP-4" {
     position x=1440 y=560
 }
 
+// rocinante's external 34" ultrawide. Above the HDMI-A-1 rule: niri uses
+// the first rule that matches.
+output "PNP(WAM) VXD-O34QHDC 0x00000001" {
+    mode "3440x1440@99.998"
+    scale 1
+}
+
 // The Samsung's HDMI cable: unused.
 output "HDMI-A-1" {
     off

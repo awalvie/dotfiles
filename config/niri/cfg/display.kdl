@@ -28,6 +28,12 @@ output "DP-4" {
     position x=1440 y=560
 }
 
+// rocinante's laptop screen: 100 Hz to match the ultrawide. The panel lists
+// only 60 and 165 Hz, so this is a custom mode.
+output "BOE NE153WUM-NY1 0x0000006C" {
+    mode custom=true "1920x1200@100"
+}
+
 // rocinante's external 34" ultrawide. Above the HDMI-A-1 rule: niri uses
 // the first rule that matches.
 output "PNP(WAM) VXD-O34QHDC 0x00000001" {

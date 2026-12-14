@@ -28,5 +28,8 @@ input {
     }
 
     focus-follows-mouse // Automatically focus windows under the mouse pointer
+    // A key that focuses another screen moves the pointer there too, so the
+    // next mouse move doesn't focus the old screen again.
+    warp-mouse-to-focus
     workspace-auto-back-and-forth // Enable workspace back & forth switching
 }

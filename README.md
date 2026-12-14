@@ -35,6 +35,10 @@ theme set <name>
 Removing a Flatpak from the list doesn't uninstall it. Run
 `flatpak uninstall --user <id>` too.
 
+1Password on cachyos: AUR, by hand (`makepkg -si`), for `1password` and
+`1password-cli`. SSO unlock in `op` needs the setgid `/usr/bin/op` and the
+non-Flatpak app.
+
 ## Themes
 
 Themes live in `config/themes/`. To add one, add its folder, its Noctalia

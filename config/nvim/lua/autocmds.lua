@@ -23,6 +23,8 @@ autocmd("VimResized", {
 	group = augroup("EqualizeOnResize", { clear = true }),
 	callback = function()
 		vim.cmd("wincmd =")
+		-- mini.map skips VimResized when focus is in a non-file buffer (Explorer)
+		if _G.MiniMap then MiniMap.refresh({}, { integrations = false, lines = false }) end
 	end,
 })
 

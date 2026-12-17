@@ -18,6 +18,8 @@
 
   fonts.fontconfig.enable = true;
 
+  xdg.configFile."gtk-3.0/gtk.css".source = ../config/gtk-3.0/gtk.css;
+
   # tsp / tsw: switch Tailscale to the account nicknamed personal / work.
   # Without that nickname on this machine, print how to set it up.
   programs.zsh.initContent = ''

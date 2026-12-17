@@ -12,7 +12,6 @@ do
 			msg = {
 				targets = "cmd",
 				msg = {
-					timeout = 4000,
 					height = 0.5,
 				},
 				pager = {
@@ -20,6 +19,8 @@ do
 				},
 			},
 		})
+		-- 0.13 moved the message timeout into 'messagesopt'
+		pcall(function() vim.opt.messagesopt:append("timeout:4000") end)
 	end
 end
 

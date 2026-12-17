@@ -1,0 +1,6 @@
+/* Free Ctrl+. and Ctrl+; from GTK's emoji picker (Ctrl+. opens 1Password in Firefox). */
+@binding-set NoEmoji {
+  unbind "<Control>period";
+  unbind "<Control>semicolon";
+}
+entry, textview { -gtk-key-bindings: NoEmoji; }

@@ -188,6 +188,8 @@ in
     enable               = true;
     enableZshIntegration = true;
     nix-direnv.enable    = true;
+    # No `export +AR +AS ...` line on every cd.
+    config.global.hide_env_diff = true;
 
     # layout_uv: keep python venvs centralized in ~/venvs/<name> (out of the
     # repo, so they don't pollute the monorepo) and auto-activate on cd via

@@ -18,19 +18,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # sofka: kubernetes TUI, not in nixpkgs. Ships its own home-manager module.
-    # Keeps its own nixpkgs (stable) so we build the same binary upstream tests.
-    sofka = {
-      url = "github:nklmilojevic/sofka";
-      inputs.home-manager.follows = "home-manager";
-    };
 
     # slurmtui: Slurm TUI, not in nixpkgs. Keeps its own nixpkgs so we build
     # the same binary its CI tests.
     slurmtui.url = "github:awalvie/slurmtui";
   };
 
-  outputs = { nixpkgs, home-manager, nixgl, sofka, slurmtui, ... }:
+  outputs = { nixpkgs, home-manager, nixgl, slurmtui, ... }:
     let
       user = builtins.getEnv "USER";
 
@@ -44,7 +38,7 @@
               nixpkgs.lib.hasPrefix "nvidia" (nixpkgs.lib.getName p);
           };
           extraSpecialArgs = { inherit user slurmtui; } // extraArgs;
-          modules = [ sofka.homeManagerModules.default ] ++ modules;
+          inherit modules;
         };
     in
     {

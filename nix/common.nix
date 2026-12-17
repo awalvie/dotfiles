@@ -66,6 +66,7 @@ in
     yt-dlp
     ffmpeg
     delta
+    sofka          # skin: theme variant via conf.d (xdg.configFile below)
     direnv
     nerd-fonts.iosevka-term
     # from the slurmtui flake input (see flake.nix)
@@ -74,9 +75,6 @@ in
 
   programs.home-manager.enable = true;
 
-  # module comes from the sofka flake input (see flake.nix); the skin comes
-  # from the current theme variant through conf.d (see xdg.configFile below)
-  programs.sofka.enable = true;
 
   programs.delta = {
     enable = true;

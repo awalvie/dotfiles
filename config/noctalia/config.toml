@@ -1,5 +1,7 @@
 [shell]
 polkit_agent = true
+# Clipboard history copies the pick; no auto-paste.
+clipboard_auto_paste = "off"
 
 # No animated transitions anywhere in the shell.
 [shell.animation]

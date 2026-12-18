@@ -145,6 +145,7 @@ in
       "md.obsidian.Obsidian"
       "com.slack.Slack"
       "com.valvesoftware.Steam"
+      "org.qbittorrent.qBittorrent"
       # gamescope for Steam games that need it (launch option
       # `gamescope ... -- %command%`). It did not keep Dota's cursor on one
       # monitor; game mode (Mod+Shift+G) does that.

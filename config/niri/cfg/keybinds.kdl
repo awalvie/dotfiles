@@ -18,6 +18,7 @@ binds {
     Mod+S                               hotkey-overlay-title="Open Control Center: noctalia controlCenter" { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Shift+S                         hotkey-overlay-title="Open Settings: noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
     Mod+Space                           hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+Shift+Space                     hotkey-overlay-title="Next Keyboard Layout: noctalia keyboard-layout-cycle" { spawn-sh "noctalia msg keyboard-layout-cycle"; }
     Mod+V                               hotkey-overlay-title="Clipboard History: noctalia clipboard" { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+ESCAPE                          hotkey-overlay-title="Lock Screen and Turn Off Screens" { spawn-sh "noctalia msg session lock && sleep 1 && niri msg action power-off-monitors"; }
     Mod+Shift+Q                         hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn-sh "noctalia msg panel-toggle session"; }

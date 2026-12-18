@@ -4,11 +4,13 @@
 input {
     keyboard {
         xkb {
-            //If you want to overwrite your keyboard layout,
-            // uncomment the line below and change the layout accordingly.
-            //layout "us" // Use the American keyboard layout
-            // Right Alt is the compose key: RAlt, a, a → å; RAlt, o, / → ø; RAlt, a, e → æ
-            options "compose:ralt"
+            // English and Norwegian; Mod+Shift+Space switches between them.
+            // Norwegian without dead keys, so ` ~ ^ type at once (` is the tmux prefix).
+            layout "us,no"
+            variant ",nodeadkeys"
+            // Right Ctrl is compose, because Norwegian needs Right Alt (AltGr) for @ $ { [ ] }.
+            // RCtrl, a, a → å; RCtrl, o, / → ø; RCtrl, a, e → æ
+            options "compose:rctrl"
         }
         numlock // Enable numlock on startup
         repeat-delay 180 // ms before a held key repeats

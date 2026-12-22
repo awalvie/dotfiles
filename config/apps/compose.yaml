@@ -47,5 +47,28 @@ services:
     ports:
       - "${TS_IP}:8746:8080"
 
+  # Static web app; decks live in the browser, per address (ADR 0005).
+  banki:
+    <<: *app
+    build:
+      context: ${HOME}/code/lamp/workshop/banki
+      dockerfile: ${APPS_DIR:-${HOME}/.config/apps}/Dockerfile
+    command: ["/app/bin/banki"]
+    ports:
+      - "${TS_IP}:8747:8080"
+      - "127.0.0.1:8747:8080"
+
+  # Static web app; health data lives in the browser, per address. Install,
+  # offline use and the share menu need the 127.0.0.1 port (ADR 0005).
+  ripple:
+    <<: *app
+    build:
+      context: ${HOME}/code/lamp/ripple
+      dockerfile: ${APPS_DIR:-${HOME}/.config/apps}/Dockerfile
+    command: ["/app/bin/ripple", "-addr", "0.0.0.0:8080"]
+    ports:
+      - "${TS_IP}:8748:8080"
+      - "127.0.0.1:8748:8080"
+
 volumes:
   loppis-data:

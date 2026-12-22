@@ -66,7 +66,15 @@ in
     yt-dlp
     ffmpeg
     delta
-    sofka          # skin: theme variant via conf.d (xdg.configFile below)
+    # skin: theme via conf.d (below); drop the override once nixpkgs has 0.44.1
+    (sofka.overrideAttrs (final: prev: {
+      version = "0.44.1";
+      src = prev.src.override { hash = "sha256-MOFtnjO1vTrWmuX8sOh8LE3NaQUPntD5ctmlGMcHwpQ="; };
+      cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+        inherit (final) src;
+        hash = "sha256-+Jho0WTYFnJs1JNT32dhs3J1xceAYBhbFnVVORMWpFw=";
+      };
+    }))
     direnv
     nerd-fonts.iosevka-term
     # from the slurmtui flake input (see flake.nix)

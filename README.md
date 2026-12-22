@@ -67,3 +67,4 @@ Apps that need `claude` use a host service, e.g. `loppis-claude-helper`.
 
 New app: a flake with `packages.default`, a service in
 `config/apps/compose.yaml`, a row in `config/apps/catalog/index.html`.
+`tests/apps.sh` (run on commit) checks the two list the same ports.

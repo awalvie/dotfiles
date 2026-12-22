@@ -82,7 +82,8 @@ in
   systemd.user.services.loppis-claude-helper = {
     Unit.Description = "loppis Claude helper";
     Service = {
-      ExecStart = "/nix/var/nix/profiles/default/bin/nix run path:%h/code/lamp/loppis -- claude-helper -server http://100.77.69.91:8746";
+      EnvironmentFile = "%h/.config/apps/.env";
+      ExecStart = "/nix/var/nix/profiles/default/bin/nix run path:%h/code/lamp/loppis -- claude-helper -server http://\${TS_IP}:8746";
       Restart = "always";
       RestartSec = "30s";
     };

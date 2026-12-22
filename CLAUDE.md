@@ -1,9 +1,9 @@
 # Dotfiles — Nix Flake + Home Manager
 
-One flake, three hosts: `#pop` (Pop!_OS laptop), `#cachyos` (this CachyOS
-work PC, niri + Noctalia) and `#darwin` (Intel Mac). Host modules are in
-`nix/hosts/`. `pop` and `cachyos` import `nix/linux.nix`, which imports
-`nix/common.nix`. `darwin` imports `common.nix` directly.
+One flake, two hosts: `#cachyos` (this CachyOS work PC, niri + Noctalia) and
+`#darwin` (Intel Mac). Host modules are in `nix/hosts/`. `cachyos` imports
+`nix/linux.nix`, which imports `nix/common.nix`. `darwin` imports `common.nix`
+directly.
 
 `README.md` is the manual. Read the section for an area before you change it.
 
@@ -16,7 +16,7 @@ work PC, niri + Noctalia) and `#darwin` (Intel Mac). Host modules are in
 - **Out-of-store links** use `link` and the `dotfiles` module argument (set in
   `common.nix`). Do not write `~/dotfiles` in a path.
 - **Packages** (ADR 0001, 0002): CLI tools come from nix. GPU apps and root
-  services come from the host OS (pacman on cachyos, apt on pop). Desktop apps
+  services come from the host OS (pacman on cachyos). Desktop apps
   on cachyos come from Flatpak, listed in `nix/hosts/cachyos.nix`.
 - **Setup scripts** (`scripts/setup-*.sh`, GLOSSARY.md): they do nothing when
   nothing changed, use sudo only when they must change something, and run on
@@ -47,7 +47,7 @@ work PC, niri + Noctalia) and `#darwin` (Intel Mac). Host modules are in
   link.
 - **Activation scripts have a short PATH.** Each setup script call starts with
   `export PATH=/usr/bin:/bin:$PATH` to find `sudo`, `systemctl` and the rest.
-  The docker, tailscale, cachyos and apps blocks also add `/usr/sbin:/sbin` (for
+  The cachyos and apps blocks also add `/usr/sbin:/sbin` (for
   `usermod`, `groupadd`).
 - **home-manager changes fast.** We track `home-manager/master`. If you see
   `option 'X' has been renamed to 'Y'`, follow the rename. Done so far:
@@ -55,20 +55,17 @@ work PC, niri + Noctalia) and `#darwin` (Intel Mac). Host modules are in
   - `programs.git.userEmail` → `programs.git.settings.user.email`
   - `programs.git.extraConfig` → `programs.git.settings`
   - `programs.git.delta.*` → `programs.delta.*`
-- **nixpkgs `keyd` has no systemd unit.** It expects NixOS's
-  `services.keyd.enable`, so `setup-keyd.sh` writes the unit.
 - **Mason on NixOS** (if we move): Mason's binaries do not run on NixOS's
   dynamic linker. This does not affect the current hosts.
 
 ## File map
 
 ```
-flake.nix                       # inputs + outputs (#pop, #cachyos, #darwin)
+flake.nix                       # inputs + outputs (#cachyos, #darwin)
 bootstrap.sh                    # new host: install nix + first switch
 nix/common.nix                  # all hosts: packages, zsh, git, links; sets `dotfiles`
 nix/linux.nix                   # both Linux hosts; imports common.nix
 nix/which-key.nix               # cachyos: the Mod+/ menu of niri actions
-nix/hosts/pop.nix               # Pop!_OS: nixGL, keyd, docker, tailscale, alacritty entry
 nix/hosts/cachyos.nix           # CachyOS: niri/Noctalia links, services, flatpak apps
 nix/hosts/darwin.nix            # Mac: plain alacritty
 config/                         # → ~/.config (niri, noctalia, nvim, themes, apps, ...)

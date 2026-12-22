@@ -5,7 +5,7 @@ One Nix flake with home-manager that sets up every machine the owner uses.
 ## Language
 
 **Host**:
-One machine with its own flake output and its own `hms` alias: `pop` (Pop!_OS laptop), `cachyos` (CachyOS work PC) or `darwin` (Intel Mac).
+One machine with its own flake output and its own `hms` alias: `cachyos` (CachyOS work PC) or `darwin` (Intel Mac).
 _Avoid_: machine, box, target, system
 
 **Setup script**:

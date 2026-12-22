@@ -1,6 +1,6 @@
 # dotfiles
 
-Nix flake + home-manager. Hosts: `pop`, `cachyos`, `darwin` (see `nix/hosts/`).
+Nix flake + home-manager. Hosts: `cachyos`, `darwin` (see `nix/hosts/`).
 
 - `config/` → `~/.config`
 - `home/` → `~`
@@ -29,7 +29,7 @@ theme set <name>
 ## Packages
 
 - CLI tools: nix
-- GPU apps and system services: pacman or apt
+- GPU apps and system services: pacman
 - Desktop apps on cachyos: Flatpak, listed in `nix/hosts/cachyos.nix`
 
 Removing a Flatpak from the list doesn't uninstall it. Run

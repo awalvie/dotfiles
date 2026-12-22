@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Take a fresh clone to a working host: install nix if missing, enable flakes,
-# run the first home-manager switch. Usage: ./bootstrap.sh [pop|cachyos|darwin]
+# run the first home-manager switch. Usage: ./bootstrap.sh [cachyos|darwin]
 set -euo pipefail
 
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -9,8 +9,7 @@ host=${1:-}
 if [ -z "$host" ]; then
     if [ "$(uname -s)" = Darwin ]; then host=darwin
     elif command -v pacman >/dev/null; then host=cachyos
-    elif command -v apt-get >/dev/null; then host=pop
-    else echo "bootstrap: cannot detect host, pass pop, cachyos or darwin" >&2; exit 1
+    else echo "bootstrap: cannot detect host, pass cachyos or darwin" >&2; exit 1
     fi
 fi
 echo "bootstrap: host $host"

@@ -107,7 +107,7 @@ in
   ];
   xdg.configFile."fuzzel".source = link "fuzzel";
   xdg.configFile."networkmanager-dmenu".source = link "networkmanager-dmenu";
-  # WirePlumber 0.5 syntax; pop has an older WirePlumber, so cachyos only.
+  # WirePlumber 0.5 syntax.
   xdg.configFile."wireplumber".source = link "wireplumber";
 
   # termusic: a keyboard music and talk player, in a floating window (app id

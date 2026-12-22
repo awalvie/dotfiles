@@ -9,30 +9,15 @@ themes=${THEME_DIR:-$HOME/.config/themes}
 state=${XDG_STATE_HOME:-$HOME/.local/state}/theme
 current=$state/current
 
-# COSMIC keeps its mode in a cosmic-config file ("true" = dark); the system
-# default is used until the user's file exists.
-cosmic_dir=com.system76.CosmicTheme.Mode/v1
-cosmic_file=${XDG_CONFIG_HOME:-$HOME/.config}/cosmic/$cosmic_dir/is_dark
-
-cosmic_mode() {
-    local f=$cosmic_file
-    [ -f "$f" ] || f=/usr/share/cosmic/$cosmic_dir/is_dark
-    if [ -f "$f" ] && [ "$(<"$f")" = false ]; then echo light; else echo dark; fi
-}
-
 # Which desktop is running: a backend name, or "" when unknown.
 desktop() {
-    case ${XDG_CURRENT_DESKTOP:-} in
-        *COSMIC*) echo cosmic ;;
-        *) command -v noctalia >/dev/null && echo noctalia ;;
-    esac
+    command -v noctalia >/dev/null && echo noctalia || true
 }
 
 # The desktop's dark/light setting. Falls back to dark when unknown.
 desktop_mode() {
     local m=
     case $(desktop) in
-        cosmic) m=$(cosmic_mode) ;;
         noctalia) m=$(noctalia msg theme-mode-get 2>/dev/null) || m= ;;
     esac
     case $m in dark | light) echo "$m" ;; *) echo dark ;; esac
@@ -42,12 +27,6 @@ desktop_mode() {
 # `theme apply`, so the link is not moved here.
 desktop_toggle() {
     case $(desktop) in
-        cosmic)
-            local new=false
-            [ "$(cosmic_mode)" = light ] && new=true
-            mkdir -p "$(dirname "$cosmic_file")"
-            echo "$new" >"$cosmic_file"
-            ;;
         noctalia) noctalia msg theme-mode-toggle ;;
         *)
             echo "theme: no desktop to toggle" >&2

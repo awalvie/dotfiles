@@ -32,8 +32,7 @@ in
   # No "unread news items" notice after each switch (`home-manager news` still works).
   news.display = "silent";
 
-  # cross-platform CLI surface. OS-specific packages (nixGL-wrapped alacritty,
-  # keyd, clipboard tools, fontconfig) live in linux.nix / hosts/darwin.nix.
+  # Cross-platform CLI tools; OS-specific ones live in linux.nix / hosts/.
   home.packages = with pkgs; [
     neovim
     tmux

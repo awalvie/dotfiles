@@ -1,11 +1,11 @@
 { config, pkgs, lib, user, ... }:
 
-# Shared by every Linux host (pop, cachyos). Host modules import this.
+# Shared by every Linux host (cachyos). Host modules import this.
 {
   imports = [ ./common.nix ];
 
   home.packages = with pkgs; [
-    # wl-copy / wl-paste. No xclip: both hosts run Wayland, and xclip reads
+    # wl-copy / wl-paste. No xclip: we run Wayland, and xclip reads
     # XWayland's clipboard, which goes stale while no X11 window has focus
     # (Claude Code pastes with xclip first, so it got old screenshots).
     wl-clipboard

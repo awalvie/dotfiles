@@ -220,25 +220,8 @@ done
 check "niri includes colours through the current link" \
     grep -qF 'include optional=true "~/.local/state/theme/current/niri.kdl"' "$repo/config/niri/config.kdl"
 
-# on COSMIC the mode reader follows the desktop's is_dark file
-export XDG_CURRENT_DESKTOP=COSMIC
-cosmic_dark=$HOME/.config/cosmic/com.system76.CosmicTheme.Mode/v1/is_dark
-mkdir -p "$(dirname "$cosmic_dark")"
 rm -rf "$HOME/.local/state/theme"
-echo false >"$cosmic_dark"
 "$theme" init
-check "init follows a light COSMIC" resolves_to rose-pine/dawn
-rm -rf "$HOME/.local/state/theme"
-echo true >"$cosmic_dark"
-"$theme" init
-check "init follows a dark COSMIC" resolves_to rose-pine/moon
-
-# toggle flips COSMIC's setting and leaves the link to the watcher
-"$theme" toggle
-check "toggle flips COSMIC to light" has_line "$cosmic_dark" false
-check "toggle does not move the link" resolves_to rose-pine/moon
-"$theme" toggle
-check "toggle flips COSMIC back to dark" has_line "$cosmic_dark" true
 
 # the watcher turns portal colour-scheme signals into theme apply
 signal() {
@@ -253,7 +236,6 @@ check "watcher applies dark on colour-scheme 1" resolves_to rose-pine/moon
     signal org.freedesktop.appearance accent-color '(0.1, 0.2, 0.3)'
 } | "$repo/home/bin/theme-watch"
 check "watcher ignores other settings" resolves_to rose-pine/moon
-unset XDG_CURRENT_DESKTOP
 
 rejects_unknown_mode() { ! "$theme" apply purple; }
 check "apply rejects an unknown mode" rejects_unknown_mode

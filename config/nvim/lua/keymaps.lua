@@ -46,8 +46,6 @@ vim.keymap.set("n", "<leader>uu", function()
 	vim.cmd("Undotree")
 end, { desc = "Open Undotree" })
 
--- Ex mode is fucking dumb
-nmap("Q", "<Nop>")
 
 -- Restart neovim
 nmap("<leader>rn", "<cmd>restart<CR>", "Restart nvim")

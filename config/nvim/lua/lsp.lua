@@ -1,7 +1,4 @@
 local map = vim.keymap.set
-local hover_opts = {
-	border = "rounded",
-}
 
 -- Enable the servers; their configs come from nvim-lspconfig's lsp/<name>.lua files
 vim.lsp.enable({
@@ -33,7 +30,4 @@ end, { desc = "Goto Implementation" })
 map("n", "grt", function()
 	Snacks.picker.lsp_type_definitions()
 end, { desc = "Goto Type Definition" })
-map("n", "K", function()
-	vim.lsp.buf.hover(hover_opts)
-end, { silent = true })
 map("n", "<leader>wd", "<cmd>lua vim.lsp.buf.workspace_diagnostics()<CR>")

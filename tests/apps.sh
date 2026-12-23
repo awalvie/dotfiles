@@ -4,8 +4,8 @@ set -uo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 apps=$repo/config/apps
 
-# Host ports on the Tailscale IP, minus the catalog's own port 80.
-compose=$(grep -oE '"\$\{TS_IP\}:[0-9]+:' "$apps/compose.yaml" | grep -oE ':[0-9]+:' | tr -d : | grep -vx 80 | sort -u)
+# Published host ports, minus the catalog's own port 80.
+compose=$(grep -oE '^ +- "[0-9]+:8080"' "$apps/compose.yaml" | grep -oE '[0-9]+:' | tr -d : | grep -vx 80 | sort -u)
 catalog=$(grep -oE 'data-port="[0-9]+"' "$apps/catalog/index.html" | grep -oE '[0-9]+' | sort -u)
 
 fails=0

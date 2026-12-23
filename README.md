@@ -55,7 +55,8 @@ from the Vimium C options page.
 
 ## Apps
 
-cachyos only. Apps run in Docker on the tailnet. Catalog: http://meidua-2.
+cachyos only. Apps run in Docker on every address: whichever tailnet is up
+(`http://meidua-2/` on work, `http://meidua/` on personal), the LAN and localhost.
 
 ```bash
 docker compose up -d --build --wait <app>   # deploy, from any folder

@@ -1,4 +1,4 @@
-# Apps on the tailnet (ADR 0004). Deploy: docker compose up -d --build --wait <app>
+# Apps on every address: any tailnet, the LAN, localhost (ADR 0006). Deploy: docker compose up -d --build --wait <app>
 x-app: &app
   restart: unless-stopped
   healthcheck:
@@ -15,7 +15,7 @@ services:
     volumes:
       - ./catalog:/www:ro
     ports:
-      - "${TS_IP}:80:8080"
+      - "80:8080"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
       start_interval: 1s
@@ -32,7 +32,7 @@ services:
     volumes:
       - ${HOME}/.local/share/mimir:/data
     ports:
-      - "${TS_IP}:8743:8080"
+      - "8743:8080"
 
   # "Beste kjøp" needs Claude Code: the host service loppis-claude-helper runs it.
   loppis:
@@ -45,9 +45,9 @@ services:
     volumes:
       - loppis-data:/data
     ports:
-      - "${TS_IP}:8746:8080"
+      - "8746:8080"
 
-  # Static web app; decks live in the browser, per address (ADR 0005).
+  # Static web app; decks live in the browser, per address.
   banki:
     <<: *app
     build:
@@ -55,11 +55,10 @@ services:
       dockerfile: ${APPS_DIR:-${HOME}/.config/apps}/Dockerfile
     command: ["/app/bin/banki"]
     ports:
-      - "${TS_IP}:8747:8080"
-      - "127.0.0.1:8747:8080"
+      - "8747:8080"
 
   # Static web app; health data lives in the browser, per address. Install,
-  # offline use and the share menu need the 127.0.0.1 port (ADR 0005).
+  # offline use and the share menu need localhost (a secure context).
   ripple:
     <<: *app
     build:
@@ -67,8 +66,17 @@ services:
       dockerfile: ${APPS_DIR:-${HOME}/.config/apps}/Dockerfile
     command: ["/app/bin/ripple", "-addr", "0.0.0.0:8080"]
     ports:
-      - "${TS_IP}:8748:8080"
-      - "127.0.0.1:8748:8080"
+      - "8748:8080"
+
+  # Static site: the Greenie landing page.
+  greenie:
+    <<: *app
+    build:
+      context: ${HOME}/code/hjelpa/greenie
+      dockerfile: ${APPS_DIR:-${HOME}/.config/apps}/Dockerfile
+    command: ["/app/bin/greenie", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "8749:8080"
 
 volumes:
   loppis-data:

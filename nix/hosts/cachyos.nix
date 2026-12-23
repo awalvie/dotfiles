@@ -15,13 +15,9 @@ in
   targets.genericLinux.enable = true;
   targets.genericLinux.gpu.enable = false;
 
-  # Apps in Docker on the tailnet (ADR 0004).
+  # Apps in Docker (ADR 0004, 0006).
   xdg.configFile."apps".source = link "apps";
   home.sessionVariables.COMPOSE_FILE = "${config.xdg.configHome}/apps/compose.yaml";
-  home.activation.setupApps = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    export PATH=/usr/sbin:/sbin:/usr/bin:/bin:$PATH
-    ${../../scripts/setup-apps.sh}
-  '';
 
   xdg.configFile."niri".source = link "niri";
   xdg.configFile."noctalia".source = link "noctalia";
@@ -78,12 +74,11 @@ in
     Install.WantedBy = [ "timers.target" ];
   };
 
-  # Runs claude -p for loppis "Beste kjøp". IP, not meidua-2: Go can't resolve it.
+  # Runs claude -p for loppis "Beste kjøp".
   systemd.user.services.loppis-claude-helper = {
     Unit.Description = "loppis Claude helper";
     Service = {
-      EnvironmentFile = "%h/.config/apps/.env";
-      ExecStart = "/nix/var/nix/profiles/default/bin/nix run path:%h/code/lamp/loppis -- claude-helper -server http://\${TS_IP}:8746";
+      ExecStart = "/nix/var/nix/profiles/default/bin/nix run path:%h/code/lamp/loppis -- claude-helper -server http://127.0.0.1:8746";
       Restart = "always";
       RestartSec = "30s";
     };

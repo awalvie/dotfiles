@@ -147,6 +147,8 @@ in
       # monitor; game mode (Mod+Shift+G) does that.
       # The branch must match Steam's runtime (`flatpak info com.valvesoftware.Steam`).
       "org.freedesktop.Platform.VulkanLayer.gamescope//26.08"
+      # FPS overlay: launch option `MANGOHUD=1 %command%`.
+      "org.freedesktop.Platform.VulkanLayer.MangoHud//26.08"
     ];
   in lib.hm.dag.entryAfter [ "setupCachyos" ] ''
     export PATH=/usr/bin:/bin:$PATH

@@ -37,7 +37,6 @@ in
     neovim
     tmux
     lazygit
-    btop
     bat
     fzf
     ripgrep

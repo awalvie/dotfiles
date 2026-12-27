@@ -105,6 +105,9 @@ in
   xdg.configFile."networkmanager-dmenu".source = link "networkmanager-dmenu";
   # WirePlumber 0.5 syntax.
   xdg.configFile."wireplumber".source = link "wireplumber";
+  # EasyEffects mic preset (Flatpak): set autoload per device in the GUI.
+  home.file.".var/app/com.github.wwmm.easyeffects/data/easyeffects/input/voice.json".source =
+    link "easyeffects/input/voice.json";
 
   # termusic: a keyboard music and talk player, in a floating window (app id
   # termusic, config/niri/cfg/rules.kdl). In yazi, M opens it on the folder
@@ -142,6 +145,7 @@ in
       "com.slack.Slack"
       "com.valvesoftware.Steam"
       "org.qbittorrent.qBittorrent"
+      "com.github.wwmm.easyeffects"
       # gamescope for Steam games that need it (launch option
       # `gamescope ... -- %command%`). It did not keep Dota's cursor on one
       # monitor; game mode (Mod+Shift+G) does that.

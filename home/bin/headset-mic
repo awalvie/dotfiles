@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Toggle the Bluetooth headset between mic (HSP/HFP) and music (A2DP):
+# Bluetooth can't carry both at full quality. Bound to Mod+Shift+T in niri.
+set -euo pipefail
+
+card=$(pactl list short cards | awk '$2 ~ /^bluez_card\./ { print $2; exit }')
+if [ -z "$card" ]; then
+    notify-send -t 2000 "Headset mic" "No Bluetooth headset connected"
+    exit 0
+fi
+
+active=$(pactl list cards | awk -v c="$card" '
+    $1 == "Name:" { on = ($2 == c) }
+    on && /Active Profile:/ { print $3; exit }')
+
+if [[ $active == headset-head-unit* ]]; then
+    pactl set-card-profile "$card" a2dp-sink
+    notify-send -t 2000 "Headset mic off" "Music quality"
+else
+    pactl set-card-profile "$card" headset-head-unit
+    notify-send -t 2000 "Headset mic on" "Call quality"
+fi

@@ -26,6 +26,7 @@ binds {
     // --- Audio, Bluetooth, network (Mod+Shift) ---
     Mod+Shift+A                         hotkey-overlay-title="Audio Mixer: wiremix" { spawn "alacritty" "--class" "wiremix" "-e" "wiremix"; }
     Mod+Shift+O                         hotkey-overlay-title="Audio Output: audio-output" { spawn-sh "~/bin/audio-output"; }
+    Mod+Shift+T                         hotkey-overlay-title="Headset Mic: headset-mic" { spawn-sh "~/bin/headset-mic"; }
     Mod+Shift+C                         hotkey-overlay-title="Screen recording menu (again to stop)" { spawn-sh "~/bin/screen-record"; }
     Mod+Shift+B                         hotkey-overlay-title="Bluetooth: bluetui" { spawn "alacritty" "--class" "bluetui" "-e" "bluetui"; }
     Mod+Shift+N                         hotkey-overlay-title="Network Menu: networkmanager_dmenu" { spawn "networkmanager_dmenu"; }

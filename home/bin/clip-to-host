@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Send the clipboard image to an ssh host and put its remote path in the
+# clipboard, so Ctrl+Shift+V pastes the path into a remote Claude prompt.
+# Usage: clip-to-host [host]. With no host, pick one in fuzzel (type any
+# host or user@host; recent hosts come first). Bound to Mod+Ctrl+V in niri.
+set -euo pipefail
+
+history="${XDG_CACHE_HOME:-$HOME/.cache}/clip-to-host-history"
+fail() { notify-send -u critical -t 4000 "Clip to host" "$1"; exit 1; }
+
+type=$(wl-paste --list-types | grep -m1 '^image/' || true)
+[ -n "$type" ] || fail "The clipboard holds no image"
+
+host="${1:-}"
+if [ -z "$host" ]; then
+    host=$({ cat "$history" 2>/dev/null || true
+             awk '$1 == "Host" { for (i = 2; i <= NF; i++) print $i }' ~/.ssh/config \
+                 | grep -v -e '[*?]' -e '^github.com$'
+           } | awk 'NF && !seen[$0]++' | fuzzel --dmenu --prompt "Send image to: ") || exit 0
+fi
+[ -n "$host" ] || exit 0
+
+path="/tmp/clip-$(date +%Y%m%d-%H%M%S).${type#image/}"
+# BatchMode: fail at once if the host asks for a password, not hang.
+wl-paste --type "$type" | ssh -o BatchMode=yes -o ConnectTimeout=5 "$host" "cat > '$path'" \
+    || fail "Could not copy to $host (ssh needs a key, not a password)"
+
+{ echo "$host"; grep -vxF "$host" "$history" 2>/dev/null || true; } | head -20 >"$history.new"
+mv "$history.new" "$history"
+
+printf '%s' "$path" | wl-copy
+notify-send -t 3000 "Clip to host" "Sent to $host: $path (Ctrl+Shift+V pastes the path)"

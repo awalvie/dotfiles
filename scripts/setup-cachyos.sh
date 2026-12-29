@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # CachyOS setup that nix can't manage: pacman packages, /etc/keyd, the login
 # screen (greetd + tuigreet), services, SSH from the LAN, the docker
-# group and the Tailscale operator. Idempotent: sudo only when
+# group, the Tailscale operator and printing (CUPS). Idempotent: sudo only when
 # something has to change. Service steps only run on a booted systemd host.
 # Login stays manual: run `tailscale up` once.
 #
@@ -18,7 +18,7 @@ GREETD_CONF_DST=/etc/greetd/config.toml
 WALLPAPERS_SRC="${4:?missing wallpapers dir}"
 WALLPAPERS_DST=/usr/share/backgrounds/dotfiles
 PACKAGES=(keyd alacritty docker docker-compose docker-buildx tailscale
-    greetd greetd-tuigreet flatpak openssh wf-recorder slurp steam-devices btop)
+    greetd greetd-tuigreet flatpak openssh wf-recorder slurp steam-devices btop cups)
 
 if ! pacman -Q "${PACKAGES[@]}" >/dev/null 2>&1; then
     echo ">>> cachyos: installing packages (sudo required)"
@@ -83,7 +83,7 @@ if ! systemctl is-enabled --quiet greetd; then
     sudo systemctl enable greetd
 fi
 
-for svc in keyd docker tailscaled sshd; do
+for svc in keyd docker tailscaled sshd cups; do
     if ! systemctl is-enabled --quiet "$svc" || ! systemctl is-active --quiet "$svc"; then
         echo ">>> cachyos: enabling and starting $svc (sudo required)"
         sudo systemctl enable --now "$svc"

@@ -2,5 +2,5 @@
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
 
     spawn-at-startup "noctalia"
-    // Mic effects (noise reduction) run in the background.
-    spawn-at-startup "flatpak" "run" "com.github.wwmm.easyeffects" "--gapplication-service"
+    // Mic effects (noise reduction) run in the background. EasyEffects 8 has no --gapplication-service.
+    spawn-at-startup "flatpak" "run" "com.github.wwmm.easyeffects" "--hide-window"

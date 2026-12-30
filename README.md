@@ -69,3 +69,21 @@ Apps that need `claude` use a host service, e.g. `loppis-claude-helper`.
 New app: a flake with `packages.default`, a service in
 `config/apps/compose.yaml`, a row in `config/apps/catalog/index.html`.
 `tests/apps.sh` (run on commit) checks the two list the same ports.
+
+## Freezes and remote unlock
+
+cachyos only. After a freeze, the crash log is in `/var/lib/systemd/pstore`
+(deleted after 14 days).
+Test it once, with work saved: `sync; echo c | sudo tee /proc/sysrq-trigger`.
+
+Remote unlock, one-time setup (`scripts/setup-remote-unlock.sh` waits for it):
+
+```bash
+# AUR: mkinitcpio-systemd-extras, mkinitcpio-tailscale
+sudo setup-initcpio-tailscale --advertise-tags=tag:initrd   # personal tailnet
+hms
+```
+
+Tailnet policy: `tag:initrd` in `tagOwners`, never an ACL `src`. Unlock with
+`ssh -t root@meidua-initrd unlock`; the keyboard prompt still works. Rebuild
+images with `limine-update`, not `mkinitcpio -P`.

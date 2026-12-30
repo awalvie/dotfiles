@@ -1,0 +1,8 @@
+# Initrd network: predictable names (eno1) do not exist there, so match any wired NIC.
+[Match]
+Type=ether
+
+[Network]
+DHCP=yes
+# Drop the initrd lease at switch-root; NetworkManager takes over.
+KeepConfiguration=no

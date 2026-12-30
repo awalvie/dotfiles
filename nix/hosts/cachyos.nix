@@ -134,6 +134,18 @@ in
       ${../../system/wallpapers}
   '';
 
+  # Debug full freezes: lockup panics, pstore crash logs, a 1 GB journal (ADR 0007).
+  home.activation.setupFreezeDebug = lib.hm.dag.entryAfter [ "setupCachyos" ] ''
+    export PATH=/usr/bin:/bin:$PATH
+    ${../../scripts/setup-freeze-debug.sh} ${../../system/freeze-debug}
+  '';
+
+  # Unlock the disk over Tailscale at boot (ADR 0007).
+  home.activation.setupRemoteUnlock = lib.hm.dag.entryAfter [ "setupFreezeDebug" ] ''
+    export PATH=/usr/bin:/bin:$PATH
+    ${../../scripts/setup-remote-unlock.sh} ${../../system/remote-unlock}
+  '';
+
   # Desktop apps from Flathub, per user, so they bring their own libraries
   # instead of adding packages to the host (ADR 0002). Find ids with
   # `flatpak search <name>`. Removing one does not uninstall it:

@@ -72,7 +72,7 @@ config/                         # → ~/.config (niri, noctalia, nvim, themes, a
 config/apps/                    # cachyos: Docker Compose apps + the catalog (ADR 0004)
 home/                           # → ~ (.tmux.conf, .ssh/config, bin/)
 home/bin/                       # scripts on PATH (theme, screen-record, audio-output, ...)
-system/                         # → outside ~, with sudo (keyd, greetd, firefox, wallpapers)
+system/                         # → outside ~, with sudo (keyd, greetd, firefox, freeze-debug, remote-unlock, ...)
 scripts/setup-*.sh              # setup scripts, one per program or host
 scripts/hms-state.sh            # the `hms` prompt marker (record/check)
 scripts/niri-which-key.py       # builds the which-key menu from the niri binds

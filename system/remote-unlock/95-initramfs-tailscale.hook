@@ -1,0 +1,11 @@
+# The package hook runs `mkinitcpio -P`, which finds no presets here; rebuild via limine.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = tailscale
+
+[Action]
+Description = Rebuilding initramfs with the new tailscale...
+When = PostTransaction
+Exec = /usr/bin/limine-mkinitcpio

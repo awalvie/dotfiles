@@ -141,7 +141,7 @@ in
   '';
 
   # Unlock the disk over Tailscale at boot (ADR 0007).
-  home.activation.setupRemoteUnlock = lib.hm.dag.entryAfter [ "setupFreezeDebug" ] ''
+  home.activation.setupRemoteUnlock = lib.hm.dag.entryAfter [ "setupCachyos" ] ''
     export PATH=/usr/bin:/bin:$PATH
     ${../../scripts/setup-remote-unlock.sh} ${../../system/remote-unlock}
   '';

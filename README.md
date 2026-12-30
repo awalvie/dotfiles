@@ -76,6 +76,16 @@ cachyos only. After a freeze, the crash log is in `/var/lib/systemd/pstore`
 (deleted after 14 days).
 Test it once, with work saved: `sync; echo c | sudo tee /proc/sysrq-trigger`.
 
+Temporary. To revert once the freezes are solved, drop `setupFreezeDebug`
+from `cachyos.nix`, then:
+
+```bash
+sudo sed -i 's/quiet splash nmi_watchdog=panic softlockup_panic=1 panic=30 efi_pstore.pstore_disable=0 softlockup_all_cpu_backtrace=1 hardlockup_all_cpu_backtrace=1/quiet nowatchdog splash/' /etc/default/limine
+sudo limine-update
+sudo rm /etc/sysctl.d/99-freeze-debug.conf /etc/systemd/journald.conf.d/00-journal-size.conf
+sudo systemctl disable systemd-pstore
+```
+
 Remote unlock, one-time setup (`scripts/setup-remote-unlock.sh` waits for it):
 
 ```bash

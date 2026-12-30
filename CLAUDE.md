@@ -77,7 +77,7 @@ scripts/setup-*.sh              # setup scripts, one per program or host
 scripts/hms-state.sh            # the `hms` prompt marker (record/check)
 scripts/niri-which-key.py       # builds the which-key menu from the niri binds
 tests/                          # cachyos (container), hms-state, niri-which-key, theme
-docs/adr/                       # decisions; GLOSSARY.md for terms
+docs/                           # adr/ decisions; freeze-debugging, remote-unlock; GLOSSARY.md for terms
 ```
 
 ## Agent skills

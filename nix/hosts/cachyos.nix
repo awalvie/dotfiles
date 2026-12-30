@@ -171,6 +171,21 @@ in
     ${../../scripts/setup-flatpak.sh} ${lib.escapeShellArgs apps}
   '';
 
+  # Without these, calibre opens PDF and text files: it claims both. Apps also
+  # write this file, so `force` replaces their copy on each switch.
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "application/pdf" = "firefox.desktop";
+      "text/plain" = "org.neovim.nvim.desktop";
+      "text/html" = "firefox.desktop";
+      "application/xhtml+xml" = "firefox.desktop";
+      "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+    };
+  };
+  xdg.configFile."mimeapps.list".force = true;
+  xdg.dataFile."applications/mimeapps.list".force = true;
+
   # Flatpak's /etc/profile.d script never runs under the nix zsh, so add its
   # desktop entries to XDG_DATA_DIRS here (niri and the launcher see them).
   xdg.systemDirs.data = [

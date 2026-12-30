@@ -134,16 +134,20 @@ in
       ${../../system/wallpapers}
   '';
 
-  # Debug full freezes: lockup panics, pstore crash logs, a 1 GB journal (ADR 0007).
+  # Debug full freezes: lockup panics, pstore crash logs, a 1 GB journal (ADR 0007). meidua only.
   home.activation.setupFreezeDebug = lib.hm.dag.entryAfter [ "setupCachyos" ] ''
     export PATH=/usr/bin:/bin:$PATH
-    ${../../scripts/setup-freeze-debug.sh} ${../../system/freeze-debug}
+    if [ "$(cat /proc/sys/kernel/hostname)" = meidua ]; then
+      ${../../scripts/setup-freeze-debug.sh} ${../../system/freeze-debug}
+    fi
   '';
 
-  # Unlock the disk over Tailscale at boot (ADR 0007).
+  # Unlock the disk over Tailscale at boot (ADR 0007). meidua only.
   home.activation.setupRemoteUnlock = lib.hm.dag.entryAfter [ "setupCachyos" ] ''
     export PATH=/usr/bin:/bin:$PATH
-    ${../../scripts/setup-remote-unlock.sh} ${../../system/remote-unlock}
+    if [ "$(cat /proc/sys/kernel/hostname)" = meidua ]; then
+      ${../../scripts/setup-remote-unlock.sh} ${../../system/remote-unlock}
+    fi
   '';
 
   # Desktop apps from Flathub, per user, so they bring their own libraries
